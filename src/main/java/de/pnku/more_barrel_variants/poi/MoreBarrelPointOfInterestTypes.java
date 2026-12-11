@@ -6,6 +6,7 @@ import de.pnku.more_barrel_variants.init.MoreBarrelBlocks;
 import de.pnku.more_barrel_variants.mixin.PoiTypesAccessor;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.level.block.Block;
@@ -16,6 +17,8 @@ import java.util.List;
 import java.util.Map;
 
 public class MoreBarrelPointOfInterestTypes {
+    static final ResourceKey<PoiType> fisherKey = PoiTypes.FISHERMAN.unwrapKey().orElseThrow();
+
     public static void init() {
         addBarrelsToPoi(MoreBarrelBlocks.more_barrels);
     }
@@ -25,7 +28,7 @@ public class MoreBarrelPointOfInterestTypes {
                 .getPointOfInterestStatesToType();
 
         Holder<PoiType> fishermanEntry = BuiltInRegistries.POINT_OF_INTEREST_TYPE
-                .get(PoiTypes.FISHERMAN).get();
+                .get(fisherKey).get();
 
         for (Block block : barrels) {
             ImmutableList<BlockState> blockStates = block.getStateDefinition().getPossibleStates();
@@ -44,9 +47,9 @@ public class MoreBarrelPointOfInterestTypes {
                 .getPointOfInterestStatesToType();
 
         Holder<PoiType> fishermanEntry = BuiltInRegistries.POINT_OF_INTEREST_TYPE
-                .get(PoiTypes.FISHERMAN).get();
+                .get(fisherKey).get();
 
-        PoiType fishermanPoiType = BuiltInRegistries.POINT_OF_INTEREST_TYPE.getValue(PoiTypes.FISHERMAN);
+        PoiType fishermanPoiType = BuiltInRegistries.POINT_OF_INTEREST_TYPE.getValue(fisherKey);
 
         List<BlockState> fishermanBlockStates = new ArrayList<BlockState>(fishermanPoiType.matchingStates);
 
