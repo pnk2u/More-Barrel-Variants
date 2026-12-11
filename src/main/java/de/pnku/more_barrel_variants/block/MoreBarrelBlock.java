@@ -5,7 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.material.MapColor;
 
 public class MoreBarrelBlock extends BarrelBlock {
@@ -16,8 +16,8 @@ public class MoreBarrelBlock extends BarrelBlock {
         this.barrelWoodType = barrelWoodType;
     }
 
-    public MoreBarrelBlock(MapColor colour, SoundType soundType, String barrelWoodType) {
-        super(Properties.ofFullCopy(Blocks.BARREL).mapColor(colour).setId(ResourceKey.create(Registries.BLOCK, MoreBarrelVariants.withModId(barrelWoodType + "_barrel"))).sound(soundType));
+    public MoreBarrelBlock(MapColor colour, ResourceKey<BlockSoundSet> blockSoundSetKey, String barrelWoodType) {
+        super(Properties.ofFullCopy(Blocks.BARREL).mapColor(colour).setId(ResourceKey.create(Registries.BLOCK, MoreBarrelVariants.withModId(barrelWoodType + "_barrel"))).sound(blockSoundSetKey));
         this.barrelWoodType = barrelWoodType;
     }
 

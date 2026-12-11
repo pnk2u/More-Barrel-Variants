@@ -2,7 +2,6 @@ package de.pnku.more_barrel_variants.init;
 
 import de.pnku.more_barrel_variants.MoreBarrelVariants;
 import de.pnku.more_barrel_variants.block.MoreBarrelBlock;
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -10,7 +9,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 
 import java.util.List;
@@ -26,10 +25,10 @@ public class MoreBarrelBlocks {
     public static final Block PALE_OAK_BARREL = new MoreBarrelBlock(MapColor.QUARTZ, "pale_oak");
     public static final Block POPLAR_BARREL = new MoreBarrelBlock(MapColor.COLOR_LIGHT_GRAY, "poplar");
     public static final Block MANGROVE_BARREL = new MoreBarrelBlock(MapColor.COLOR_RED, "mangrove");
-    public static final Block CHERRY_BARREL = new MoreBarrelBlock(MapColor.TERRACOTTA_WHITE, SoundType.CHERRY_WOOD, "cherry");
-    public static final Block BAMBOO_BARREL = new MoreBarrelBlock(MapColor.COLOR_YELLOW, SoundType.BAMBOO_WOOD, "bamboo");
-    public static final Block CRIMSON_BARREL = new MoreBarrelBlock(MapColor.CRIMSON_STEM, SoundType.NETHER_WOOD, "crimson");
-    public static final Block WARPED_BARREL = new MoreBarrelBlock(MapColor.WARPED_STEM, SoundType.NETHER_WOOD, "warped");
+    public static final Block CHERRY_BARREL = new MoreBarrelBlock(MapColor.TERRACOTTA_WHITE, BlockSoundSets.CHERRY_WOOD, "cherry");
+    public static final Block BAMBOO_BARREL = new MoreBarrelBlock(MapColor.COLOR_YELLOW, BlockSoundSets.BAMBOO_WOOD, "bamboo");
+    public static final Block CRIMSON_BARREL = new MoreBarrelBlock(MapColor.CRIMSON_STEM, BlockSoundSets.NETHER_WOOD, "crimson");
+    public static final Block WARPED_BARREL = new MoreBarrelBlock(MapColor.WARPED_STEM, BlockSoundSets.NETHER_WOOD, "warped");
 
     public static final TagKey<Block> BARRELS_TAG = TagKey.create(Registries.BLOCK, MoreBarrelVariants.withModId("barrels"));
 
